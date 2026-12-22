@@ -27,7 +27,7 @@ RECORDS = {
     "customers": int(os.getenv("CUSTOMER_RECORDS", "5000")),
     "products": int(os.getenv("PRODUCT_RECORDS", "500")),
     "orders": int(os.getenv("ORDER_RECORDS", "20000")),
-}
+}                                        
 
 def get_connection():
     if not MYSQL_CONFIG["password"]:
