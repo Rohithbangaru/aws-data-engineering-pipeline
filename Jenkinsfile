@@ -24,7 +24,7 @@ pipeline {
                 echo 'Executing ETL scripts'
 
                 sh '''
-                    .venv/bin/jenkins_main.py
+                    .venv/bin/python jenkins_main.py
                 '''
             }
         }
