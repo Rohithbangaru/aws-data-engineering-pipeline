@@ -24,3 +24,4 @@ The source system contains five tables:
 - payments
 The generated dataset used during development contained approximately 95,695 rows in total
 
+Jenkins GitHub integration test
