@@ -25,18 +25,33 @@ pipeline {
 
                 sh '''
                     .venv/bin/python jenkins_main.py
+
+                    # Add your actual ETL scripts below:
+                    # .venv/bin/python scripts/initialize_database.py
                 '''
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('sonarqube-local') {
+                        sh "${scannerHome}/bin/sonar-scanner"
+                    }
+                }
             }
         }
     }
 
     post {
         success {
-            echo 'ETL pipeline completed successfully!'
+            echo 'ETL pipeline and SonarQube analysis completed!'
         }
 
         failure {
-            echo 'ETL pipeline failed. Check console output.'
+            echo 'Pipeline failed. Check console output.'
         }
 
         always {
